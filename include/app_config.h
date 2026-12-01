@@ -11,8 +11,8 @@
 
 namespace app {
 
-inline constexpr char APP_NAME[] = "Lab Template Start";
-inline constexpr char FW_VERSION[] = "v1.0.0";
+inline constexpr char APP_NAME[] = "PCF8574 Control Lab";
+inline constexpr char FW_VERSION[] = "v1.1.0";
 inline constexpr char NVS_NAMESPACE[] = "labstart";  // ชื่อที่เก็บค่าถาวร (เปลี่ยนชื่อ = ค่าเดิมหายทั้งหมด)
 
 constexpr uint32_t SERIAL_BAUD = 115200;   // ต้องตรงกับ monitor_speed ใน platformio.ini
@@ -56,5 +56,9 @@ constexpr uint8_t AUDIO_BITS = 10;
 constexpr uint16_t VOLUME_DUTY[4] = {0, 24, 96, 512};  // OFF / LOW / MID / HIGH (512 = duty 50% = ดังสุด)
 constexpr uint8_t VOLUME_DEFAULT = 2;                  // MID
 constexpr bool CLICK_SOUND = true;                     // เสียงติ๊กทุกครั้งที่แตะจอ
+
+// ---- PCF8574 บอร์ดแดง (A0-A2 = LOW, address 0x20) ----
+constexpr uint8_t PCF8574_ADDRESS = 0x20;
+constexpr uint32_t PCF8574_POLL_MS = 80;
 
 }  // namespace app

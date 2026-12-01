@@ -314,3 +314,18 @@ Lab_Template_Start/
 | ตัวเลขใน Serial และภาพ ASCII ในไฟล์นี้ | วาดประกอบ / ตามรูปแบบในโค้ด ไม่ใช่ผลจริง |
 
 ฟอนต์ Chakra Petch ใช้สัญญาอนุญาต SIL Open Font License (`tools/fonts/OFL.txt`)
+# PCF8574 Control Lab
+
+หน้าควบคุม PCF8574 สำหรับ ESP32 CYD 3.5 นิ้ว ใช้จอ ST7796, LVGL และ touch calibration ที่มีอยู่ในโปรเจกต์
+
+## การต่อ PCF8574 (บอร์ดสีแดง)
+
+- A0, A1, A2 ต่อ LOW/GND ทั้งหมด: address `0x20` (7-bit)
+- จ่าย PCF8574 ที่ 3.3 V และต่อกราวด์ร่วมกับ ESP32 เพื่อให้ระดับ SDA/SCL เหมาะกับ ESP32
+- SDA → GPIO21, SCL → GPIO22
+- P0–P3 เป็น output แบบ sink: ต่อ VCC → ตัวต้านทานจำกัดกระแส → ขั้ว anode LED, ขั้ว cathode LED → P0–P3; `LOW` = LED ติด, `HIGH` = ดับ
+- P4–P7 เป็น input: สวิตช์ต่อขา input ลง GND และ pull-up 10 kΩ ไป VCC; `HIGH` = ปล่อย, `LOW` = กด
+
+ในแท็บ **PCF8574** จะเห็นสถานะบัส, สั่ง LED ทั้งสี่ดวง และดูสถานะสวิตช์แบบ polling ทุก 80 ms. สวิตช์บนหน้าจอและเสียงแตะใช้ระบบเดิมของโปรเจกต์; หากยังไม่เคย calibrate หน้าสอบเทียบจะเปิดอัตโนมัติหลัง splash. สอบเทียบใหม่ได้จากแท็บสัมผัสหรือคำสั่ง Serial `c`.
+
+เลือก environment `cyd_st7796` แล้วอัปโหลดตาม workflow ของ PlatformIO ที่ใช้ในโปรเจกต์.

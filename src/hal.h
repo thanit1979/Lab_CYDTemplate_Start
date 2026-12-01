@@ -73,6 +73,13 @@ void ledGetRgb(uint8_t &r, uint8_t &g, uint8_t &b);
 // ---- เซนเซอร์แสง ----
 int ldrRaw();  // 0-4095 (ยิ่งสว่างยิ่งต่ำ)
 
+// ---- PCF8574 I/O expander (address 0x20, P0-P3 sink outputs, P4-P7 inputs) ----
+void pcfBegin();
+bool pcfPresent();
+bool pcfSetLed(uint8_t index, bool on); // LED on = pin LOW (current sink)
+bool pcfLed(uint8_t index);
+bool pcfReadInputs(uint8_t &levels);    // bits 4-7: HIGH idle, LOW = pressed
+
 // ---- เสียง (hal_sound.cpp) เล่นใน task แยก ไม่ทำให้ UI หน่วง ----
 enum class Melody : uint8_t { Startup, Success, Error, Scale, Song, Count };
 constexpr const char *VOLUME_NAMES[4] = {"OFF", "LOW", "MID", "HIGH"};

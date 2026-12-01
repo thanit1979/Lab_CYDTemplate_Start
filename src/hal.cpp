@@ -1,6 +1,7 @@
 #include "hal.h"
 
 #include <esp_system.h>
+#include <Wire.h>
 
 #include "app_config.h"
 #include "board_config.h"
@@ -22,6 +23,9 @@ void begin()
     gReset = esp_reset_reason();
     gPrefs.begin(app::NVS_NAMESPACE, false);
     pinMode(cyd::BOOT_BUTTON_PIN, INPUT_PULLUP);
+    Wire.begin(cyd::I2C_PIN_SDA, cyd::I2C_PIN_SCL);
+    Wire.setClock(400000);
+    pcfBegin();
 }
 
 const char *resetReasonText()
