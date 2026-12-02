@@ -79,6 +79,9 @@ bool pcfPresent();
 bool pcfSetLed(uint8_t index, bool on); // LED on = pin LOW (current sink)
 bool pcfLed(uint8_t index);
 bool pcfReadInputs(uint8_t &levels);    // bits 4-7: HIGH idle, LOW = pressed
+void ads1115Begin();
+bool ads1115Present();
+bool ads1115Read(uint8_t channel, int16_t &raw, float &volts);
 
 // ---- เสียง (hal_sound.cpp) เล่นใน task แยก ไม่ทำให้ UI หน่วง ----
 enum class Melody : uint8_t { Startup, Success, Error, Scale, Song, Count };

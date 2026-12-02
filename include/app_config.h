@@ -60,5 +60,7 @@ constexpr bool CLICK_SOUND = true;                     // เสียงติ�
 // ---- PCF8574 บอร์ดแดง (A0-A2 = LOW, address 0x20) ----
 constexpr uint8_t PCF8574_ADDRESS = 0x20;
 constexpr uint32_t PCF8574_POLL_MS = 80;
+constexpr uint8_t ADS1115_ADDRESS = 0x48; // ADDR -> GND
+constexpr uint32_t ADS1115_POLL_MS = 100;
 
 }  // namespace app

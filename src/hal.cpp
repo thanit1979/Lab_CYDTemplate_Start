@@ -26,6 +26,7 @@ void begin()
     Wire.begin(cyd::I2C_PIN_SDA, cyd::I2C_PIN_SCL);
     Wire.setClock(400000);
     pcfBegin();
+    ads1115Begin();
 }
 
 const char *resetReasonText()
