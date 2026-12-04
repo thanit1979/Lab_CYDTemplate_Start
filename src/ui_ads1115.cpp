@@ -24,6 +24,7 @@ bool gValid[4] = {};
 uint8_t gSelected = 0;
 bool gGaugeMode = false;
 bool gReading = false;
+lv_timer_t *gRefreshTimer = nullptr;
 
 void setVoltageText(lv_obj_t *label, float voltage, uint8_t decimals)
 {
@@ -288,6 +289,15 @@ void ui_ads1115_tab(lv_obj_t *tab)
 
     buildGauge(tab);
     setMode(false);
-    lv_timer_create(refresh, app::ADS1115_POLL_MS, nullptr);
+    gRefreshTimer = lv_timer_create(refresh, app::ADS1115_POLL_MS, nullptr);
     refresh(nullptr);
+}
+
+void ui_ads1115_leave()
+{
+    if (gRefreshTimer != nullptr) {
+        lv_timer_del(gRefreshTimer);
+        gRefreshTimer = nullptr;
+    }
+    gReading = false;
 }

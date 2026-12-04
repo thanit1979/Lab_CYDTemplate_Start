@@ -74,6 +74,8 @@ void ledGetRgb(uint8_t &r, uint8_t &g, uint8_t &b);
 int ldrRaw();  // 0-4095 (ยิ่งสว่างยิ่งต่ำ)
 
 // ---- PCF8574 I/O expander (address 0x20, P0-P3 sink outputs, P4-P7 inputs) ----
+struct BatteryReading { bool valid = false; int raw = 0; float adcVolts = 0; float volts = 0; uint8_t percent = 0; };
+BatteryReading batteryRead();
 void pcfBegin();
 bool pcfPresent();
 bool pcfSetLed(uint8_t index, bool on); // LED on = pin LOW (current sink)

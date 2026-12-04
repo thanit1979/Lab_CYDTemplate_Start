@@ -14,6 +14,7 @@ lv_obj_t *gLedText[4];
 lv_obj_t *gLedState[4];
 lv_style_transition_dsc_t gTransition;
 const lv_style_prop_t gTransitionProps[] = {LV_STYLE_BG_COLOR, LV_STYLE_BORDER_COLOR, LV_STYLE_PROP_INV};
+lv_timer_t *gRefreshTimer = nullptr;
 constexpr uint16_t LED_ON_TONE[4] = {784, 880, 988, 1175};
 constexpr uint16_t LED_OFF_TONE[4] = {392, 440, 494, 587};
 constexpr uint16_t SWITCH_ON_TONE[4] = {659, 784, 988, 1319};
@@ -138,5 +139,13 @@ void ui_pcf8574_tab(lv_obj_t *tab)
     ui_label(tab, "A0 = A1 = A2 = GND  |  I2C ADDRESS 0x20", nullptr, lv_palette_main(LV_PALETTE_CYAN));
 
     refreshInputs(nullptr);
-    lv_timer_create(refreshInputs, app::PCF8574_POLL_MS, nullptr);
+    gRefreshTimer = lv_timer_create(refreshInputs, app::PCF8574_POLL_MS, nullptr);
+}
+
+void ui_pcf8574_leave()
+{
+    if (gRefreshTimer != nullptr) {
+        lv_timer_del(gRefreshTimer);
+        gRefreshTimer = nullptr;
+    }
 }

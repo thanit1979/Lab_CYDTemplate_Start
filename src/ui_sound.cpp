@@ -9,6 +9,15 @@
 namespace {
 
 lv_obj_t *gStatus, *gFreqSlider, *gFreqLabel;
+lv_timer_t *gTimer = nullptr;
+
+void onPageDelete(lv_event_t *)
+{
+    if (gTimer != nullptr) {
+        lv_timer_del(gTimer);
+        gTimer = nullptr;
+    }
+}
 
 const char *VOL_MAP[] = {"ปิด", "เบา", "กลาง", "ดัง", ""};
 const char *PIANO_MAP[] = {"C", "D", "E", "F", "G", "A", "B", "C'", ""};
@@ -88,6 +97,7 @@ lv_obj_t *matrix(lv_obj_t *parent, const char **map, int height)
 
 void ui_sound_tab(lv_obj_t *tab)
 {
+    lv_obj_add_event_cb(tab, onPageDelete, LV_EVENT_DELETE, nullptr);
     lv_obj_t *card = ui_card(tab, "ความดัง (duty ของ PWM)");
     lv_obj_t *vol = matrix(card, VOL_MAP, 40);
     lv_btnmatrix_set_btn_ctrl_all(vol, LV_BTNMATRIX_CTRL_CHECKABLE);
@@ -123,6 +133,6 @@ void ui_sound_tab(lv_obj_t *tab)
     lv_obj_set_width(note, LV_PCT(100));
     lv_label_set_long_mode(note, LV_LABEL_LONG_WRAP);
 
-    lv_timer_create(tick, 50, nullptr);
+    gTimer = lv_timer_create(tick, 50, nullptr);
     tick(nullptr);
 }

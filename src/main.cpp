@@ -25,7 +25,7 @@ SET_LOOP_TASK_STACK_SIZE(16 * 1024);
 
 namespace {
 
-constexpr int BUF_LINES = 40;  // บัฟเฟอร์วาด 40 บรรทัด x 2 ชุด (ประมาณ 51 KB)
+constexpr int BUF_LINES = 37;  // เผื่อ DRAM เพิ่มให้ WebServer, WiFi และ heap
 
 lv_disp_draw_buf_t drawBuf;
 lv_color_t buf1[cyd::DISPLAY_WIDTH * BUF_LINES];

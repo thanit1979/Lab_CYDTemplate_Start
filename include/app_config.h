@@ -62,5 +62,13 @@ constexpr uint8_t PCF8574_ADDRESS = 0x20;
 constexpr uint32_t PCF8574_POLL_MS = 80;
 constexpr uint8_t ADS1115_ADDRESS = 0x48; // ADDR -> GND
 constexpr uint32_t ADS1115_POLL_MS = 100;
+// Battery monitor output is connected to ADS1115 channel A0.
+constexpr bool BATTERY_ADC_ENABLED = true;
+constexpr uint8_t BATTERY_ADC_CHANNEL = 0; // ADS1115 A0
+constexpr float BATTERY_DIVIDER_RATIO = 1.0f;
+constexpr float BATTERY_EMPTY_V = 3.30f;
+constexpr float BATTERY_FULL_V = 4.20f;
+constexpr uint16_t BATTERY_CAPACITY_MAH = 4000;
+constexpr uint32_t BATTERY_POLL_MS = 2000;
 
 }  // namespace app

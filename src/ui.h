@@ -31,6 +31,15 @@ void ui_sound_tab(lv_obj_t *tab);
 void ui_system_tab(lv_obj_t *tab);
 void ui_pcf8574_tab(lv_obj_t *tab);
 void ui_ads1115_tab(lv_obj_t *tab);
+void ui_battery_tab(lv_obj_t *tab);
+void ui_battery_leave();
+void ui_sys_menu_tab(lv_obj_t *tab);
+void ui_wifi_tab(lv_obj_t *tab);
+void ui_ads1115_leave();
+void ui_pcf8574_leave();
+void ui_sys_menu_leave();
+void ui_memory_record(const char *name, uint32_t freeBefore, uint32_t freeAfter);
+void ui_memory_report(char *out, size_t capacity);
 
 // ---- หน้าเต็มจอ (วางบน lv_layer_top ทับทุกอย่าง) ----
 void ui_calibrate_start(bool firstTime);

@@ -12,10 +12,19 @@ enum class Mode : uint8_t { Manual, AutoTest, Rainbow };
 
 lv_obj_t *gSl[3], *gSlLabel[3];
 lv_obj_t *gPreview, *gExpect, *gBtnTest, *gBtnRainbow;
+lv_timer_t *gTimer = nullptr;
 Mode gMode = Mode::Manual;
 uint32_t gStepAt = 0;
 int gStep = 0;
 uint16_t gHue = 0;
+
+void onPageDelete(lv_event_t *)
+{
+    if (gTimer != nullptr) {
+        lv_timer_del(gTimer);
+        gTimer = nullptr;
+    }
+}
 
 struct Preset {
     const char *name;
@@ -110,6 +119,7 @@ void tick(lv_timer_t *)
 
 void ui_led_tab(lv_obj_t *tab)
 {
+    lv_obj_add_event_cb(tab, onPageDelete, LV_EVENT_DELETE, nullptr);
     lv_obj_t *card = ui_card(tab, "สีของ LED บนบอร์ด (ด้านหลังจอ)");
     gPreview = lv_obj_create(card);
     lv_obj_remove_style_all(gPreview);
@@ -148,5 +158,5 @@ void ui_led_tab(lv_obj_t *tab)
     uint8_t r, g, b;
     hal::ledGetRgb(r, g, b);
     showRgb(r, g, b);
-    lv_timer_create(tick, 20, nullptr);
+    gTimer = lv_timer_create(tick, 20, nullptr);
 }

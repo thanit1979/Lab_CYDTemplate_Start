@@ -12,10 +12,19 @@ namespace {
 
 lv_obj_t *gRawLabel, *gPixLabel, *gCalLabel;
 lv_obj_t *gPad;
+lv_timer_t *gTimer = nullptr;
 constexpr int DOTS = 80;  // จุดที่วาดในกล่อง (วนใช้ซ้ำ ไม่สร้างใหม่เรื่อยๆ จนหน่วยความจำหมด)
 lv_obj_t *gDots[DOTS];
 int gDotNext = 0;
 lv_point_t gLastDot = {-100, -100};
+
+void onPageDelete(lv_event_t *)
+{
+    if (gTimer != nullptr) {
+        lv_timer_del(gTimer);
+        gTimer = nullptr;
+    }
+}
 
 void updateLive(lv_timer_t *)
 {
@@ -191,6 +200,7 @@ void ui_touch_refresh()
 
 void ui_touch_tab(lv_obj_t *tab)
 {
+    lv_obj_add_event_cb(tab, onPageDelete, LV_EVENT_DELETE, nullptr);
     lv_obj_t *card = ui_card(tab, "ค่าจากจอสัมผัส (สด)");
     gRawLabel = ui_label(card, "");
     gPixLabel = ui_label(card, "");
@@ -224,6 +234,6 @@ void ui_touch_tab(lv_obj_t *tab)
     gCalLabel = ui_label(card, "", nullptr, lv_palette_lighten(LV_PALETTE_GREY, 2));
     ui_touch_refresh();
 
-    lv_timer_create(updateLive, 50, nullptr);
+    gTimer = lv_timer_create(updateLive, 50, nullptr);
     updateLive(nullptr);
 }

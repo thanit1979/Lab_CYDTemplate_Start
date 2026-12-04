@@ -37,7 +37,7 @@ void ads1115Begin()
 {
     uint16_t config = 0;
     gAdsPresent = readRegister(REG_CONFIG, config);
-    Serial.printf("[ADS1115] address=0x%02X %s, A0-A3 single-ended, range=+/-4.096V\n",
+    Serial.printf("[ADS1115] address=0x%02X %s, A0-A3 single-ended, range=+/-6.144V\n",
                   app::ADS1115_ADDRESS, gAdsPresent ? "ready" : "not found");
 }
 
@@ -46,9 +46,9 @@ bool ads1115Present() { return gAdsPresent; }
 bool ads1115Read(uint8_t channel, int16_t &raw, float &volts)
 {
     if (channel > 3) return false;
-    // OS=start, MUX=100..111 (A0..A3 vs GND), PGA=010 (+/-4.096V),
+    // OS=start, MUX=100..111 (A0..A3 vs GND), PGA=000 (+/-6.144V),
     // single-shot, 128 SPS, comparator disabled.
-    const uint16_t config = static_cast<uint16_t>(0xC383 | ((4U + channel) << 12));
+    const uint16_t config = static_cast<uint16_t>(0xC183 | ((4U + channel) << 12));
     if (!writeRegister(REG_CONFIG, config)) {
         gAdsPresent = false;
         return false;
@@ -75,7 +75,7 @@ bool ads1115Read(uint8_t channel, int16_t &raw, float &volts)
         return false;
     }
     raw = static_cast<int16_t>(value);
-    volts = static_cast<float>(raw) * (4.096f / 32768.0f);
+    volts = static_cast<float>(raw) * (6.144f / 32768.0f);
     gAdsPresent = true;
     return true;
 }
